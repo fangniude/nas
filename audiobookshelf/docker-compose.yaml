@@ -1,0 +1,17 @@
+services:
+
+  audiobookshelf:
+    image: ghcr.io/advplyr/audiobookshelf:latest
+
+    container_name: audiobookshelf
+
+    restart: unless-stopped
+
+    ports:
+      - 13378:80
+
+    volumes:
+      - /Volumes/WD/audiobookshelf/audiobooks:/audiobooks
+      - /Volumes/WD/audiobookshelf/podcasts:/podcasts
+      - /Volumes/WD/audiobookshelf/metadata:/metadata
+      - /Volumes/WD/audiobookshelf/config:/config
